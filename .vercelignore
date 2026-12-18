@@ -1,0 +1,11 @@
+*.py
+*.txt
+!site/*.txt
+README.md
+test.js
+data/
+*.zip
+*.csv
+*.geojson
+cat.json
+Peta-HUNIAN.html

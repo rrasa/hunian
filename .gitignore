@@ -1,0 +1,12 @@
+.vercel/
+.env*
+data/
+*.csv
+*.geojson
+*.zip
+cat.json
+Peta-HUNIAN.html
+.venv/
+__pycache__/
+node_modules/
+.vercel

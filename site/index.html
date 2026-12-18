@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HUNIAN — Harga Rumah Surabaya</title>
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="style.css"><link rel="preload" as="image" href="villa.jpg">
+<script defer src="leaflet.js"></script><script type="module" src="app.js"></script></head>
+<body id="beranda"><header><div class="wrap row">
+<a class="brand" href="#beranda"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 37V17L21 4l18 13v20M10 37V20l11-8 11 8v17M17 37V23l4-3 4 3v14"/></svg>HUNIAN</a>
+<nav><a href="#beranda" class="current">Beranda</a><a href="#peta">Peta Harga</a><a href="#properti">Properti</a><a href="#model">Analisis Model</a></nav>
+<div class="tools"><button id="saved" aria-label="Properti tersimpan" class="outline"><svg class="icon" aria-hidden="true"><use href="icons.svg#Bookmark"/></svg> <span>Tersimpan</span><b id="count">0</b></button><button id="menu" aria-label="Menu" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="icons.svg#Menu"/></svg></button></div></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="eyebrow">Surabaya, Jawa Timur</div>
+<h1>Kenali nilai rumah<br>di <em>Surabaya.</em></h1>
+<p>Estimasi harga rumah dan jelajahi pasar properti<br class="desktop"> dari 7.995 iklan di 27 kecamatan pada akhir 2023.</p>
+</div></section>
+<div class="wrap">
+<form id="quick" class="paper">
+<label><span><svg class="icon" aria-hidden="true"><use href="icons.svg#MapPin"/></svg> Kecamatan</span><select id="district" aria-label="Kecamatan"></select><svg class="icon" aria-hidden="true"><use href="icons.svg#ChevronDown"/></svg></label>
+<label><span><svg class="icon" aria-hidden="true"><use href="icons.svg#LandPlot"/></svg> Luas tanah</span><input id="lt" required type="number" inputmode="numeric" min="45" max="1000" value="120"> m²</label>
+<label><span><svg class="icon" aria-hidden="true"><use href="icons.svg#Ruler"/></svg> Luas bangunan</span><input id="lb" required type="number" inputmode="numeric" min="50" max="3300" value="100"> m²</label>
+<label><span><svg class="icon" aria-hidden="true"><use href="icons.svg#BedDouble"/></svg> Kamar tidur</span><select id="bed" aria-label="Kamar tidur"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select><svg class="icon" aria-hidden="true"><use href="icons.svg#ChevronDown"/></svg></label>
+<button class="primary" disabled>Estimasi Harga <svg class="icon" aria-hidden="true"><use href="icons.svg#ArrowRight"/></svg></button>
+</form>
+<section id="overview"><div class="row"><h2>Ringkasan pasar</h2><small><svg class="icon" aria-hidden="true"><use href="icons.svg#CalendarDays"/></svg> <span>Data akhir 2023</span></small></div>
+<div class="metrics paper">
+<div><i><svg class="icon" aria-hidden="true"><use href="icons.svg#House"/></svg></i><span>Median harga rumah<strong>Rp2,19 miliar</strong></span></div>
+<div><i><svg class="icon" aria-hidden="true"><use href="icons.svg#Ruler"/></svg></i><span>Median per m² bangunan<strong>Rp14,23 juta</strong></span></div>
+<div><i><svg class="icon" aria-hidden="true"><use href="icons.svg#Building2"/></svg></i><span>Total iklan<strong>7.995</strong></span></div>
+<div><i><svg class="icon" aria-hidden="true"><use href="icons.svg#MapPinned"/></svg></i><span>Kecamatan tercakup<strong>27 <small>/ 31</small></strong></span></div>
+</div></section>
+<section id="peta"><div class="row"><h2>Peta harga</h2><select id="layer" class="outline" aria-label="Layer peta"><option value="median_per_lb">Harga / m² bangunan</option><option value="median_per_lt">Harga / m² tanah</option><option value="median_rp">Harga rumah</option><option value="cluster">Klaster wilayah</option></select></div>
+<div class="paper mapgrid"><div class="mapframe"><div id="map"></div><div id="legend"></div></div><aside><select aria-label="Pilih wilayah" id="region"></select><div id="detail"></div></aside></div>
+<p class="note" id="mapnote"></p></section>
+<section id="properti"><div class="row"><h2>Properti pembanding</h2><button id="all" class="outline">Semua wilayah</button></div>
+<p>Bandingkan harga iklan dengan estimasi CatBoost pada data uji. Selisih di atas 15% ditandai relatif mahal, di bawah −15% relatif murah.</p>
+<div class="filters"><select id="zone" aria-label="Lokasi pembanding" class="outline"></select><select id="category" class="outline" aria-label="Kategori selisih"><option value="">Semua kategori</option><option>Relatif murah</option><option>Dalam kisaran</option><option>Relatif mahal</option></select><small id="found"></small></div>
+<div id="cards"></div><button class="outline" id="more">Lihat lainnya <svg class="icon" aria-hidden="true"><use href="icons.svg#Plus"/></svg></button></section>
+<section id="model"><h2>Analisis model</h2>
+<p id="method"></p><div class="paper evaluation"><table><thead><tr><th>Model</th><th>MAE</th><th>RMSE</th><th>R²</th></tr></thead><tbody></tbody></table></div>
+<p>MAE adalah rata-rata selisih absolut. RMSE memberi bobot lebih besar pada kesalahan besar. Keduanya dalam rupiah dan makin kecil makin baik. R² mengukur proporsi variasi harga yang dijelaskan model.</p>
+<details><summary>Sumber data & batas penggunaan</summary>
+<p>Harga penawaran akhir 2023 dari <a href="https://www.kaggle.com/datasets/hanselds/surabaya-housing-dataset">Surabaya Housing Dataset, Hansel D. S.</a> Sebanyak 985 baris identik dihapus dari 8.980 baris. Iklan berbeda bisa merujuk pada rumah yang sama. Harga terendah sampel Rp600 juta. Gambar di atas merupakan ilustrasi AI.</p>
+<p>Wilayah dari <a href="https://github.com/jujushessh/Surabaya-health-GIS">Surabaya Health GIS</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Peta menampilkan agregat kecamatan. Harga per m² adalah harga total dibagi luas tanah atau bangunan untuk setiap iklan, kemudian diambil mediannya.</p>
+<p>Model dilatih pada log harga dengan fitur luas, kamar, kecamatan, lantai, listrik, SHM, dan kondisi rumah. Lantai kosong diisi satu dan listrik kosong diberi kode nol. Kondisi dan kecamatan memakai pengodean one-hot. Prediksi hanya untuk eksplorasi historis, bukan penilaian resmi maupun rekomendasi transaksi.</p></details></section>
+<footer>HUNIAN &nbsp; / &nbsp; Surabaya <a href="#beranda">Kembali ke atas ↑</a></footer></div></main>
+<dialog aria-labelledby="heading"><div class="dialogtop row"><h2 id="heading"></h2><button aria-label="Tutup" id="close"><svg class="icon" aria-hidden="true"><use href="icons.svg#X"/></svg></button></div><div id="content"></div></dialog>
+<div id="notice" hidden role="status"></div></body></html>
