@@ -1,6 +1,8 @@
 # HUNIAN Surabaya
 
-[**Buka demo HUNIAN**](https://hunian-black.vercel.app/) · [Notebook](analysis-check.ipynb) · [CI](https://github.com/rrasa/hunian/actions/workflows/check-results.yml)
+[![Lihat Notebook Kaggle](https://img.shields.io/badge/Lihat%20Notebook%20Kaggle-152844?style=for-the-badge&logo=kaggle&logoColor=40C4FF)](https://www.kaggle.com/code/rasyasamrid/surabaya-housing-when-the-mean-error-misleads)
+
+[**Buka demo HUNIAN**](https://hunian-black.vercel.app/) · [GitHub Notebook](analysis-check.ipynb) · [CI](https://github.com/rrasa/hunian/actions/workflows/check-results.yml)
 
 **Seberapa besar selisih tipikal antara prediksi dan harga iklan rumah?**
 
