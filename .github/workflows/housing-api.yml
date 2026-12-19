@@ -12,8 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
           cache: pip
@@ -35,6 +35,7 @@ jobs:
       - name: Check the container from outside
         run: |
           docker run -d --rm --name homes -p 127.0.0.1:8000:8000 hunian-ci
-          curl -fsS --retry-connrefused --retry 6 http://127.0.0.1:8000/health
+          curl --retry-all-errors --retry-delay 2 --retry 15 -fsS http://127.0.0.1:8000/health || { docker logs homes; exit 1; }
           curl -fsS http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d '{"district":"Wiyung","land_m2":100,"building_m2":120,"bedrooms":3,"bathrooms":2}'
           docker stop homes
+
