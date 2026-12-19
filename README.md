@@ -1,6 +1,17 @@
 # HUNIAN Surabaya
 
-[**Buka demo HUNIAN**](https://hunian-black.vercel.app/)
+[**Buka demo HUNIAN**](https://hunian-black.vercel.app/) · [Notebook](analysis-check.ipynb) · [CI](https://github.com/rrasa/hunian/actions/workflows/check-results.yml)
+
+**Seberapa besar selisih tipikal antara prediksi dan harga iklan rumah?**
+
+Median galat absolut CatBoost pada 1.623 iklan uji sekitar **Rp373 juta**. Rata-ratanya Rp1,004 miliar. Selisih ini menunjukkan pengaruh beberapa galat besar terhadap rata-rata.
+
+<details>
+<summary>Periksa angka di atas</summary>
+
+Dari folder utama repo, jalankan `python verify_results.py` (Python 3.10+). Pemeriksaan memakai data olahan di repo. Skor tersimpan dibaca dari ekspor model. Skrip ini tidak melatih ulang model atau memvalidasi sumber mentah.
+
+</details>
 
 Eksplorasi 7.995 iklan rumah di 27 kecamatan Surabaya. Coba estimasi di Wiyung, ubah luas bangunan lewat simulasi renovasi, lalu lihat faktor harga dan iklan pembanding di kecamatan yang sama.
 
