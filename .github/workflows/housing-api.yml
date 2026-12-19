@@ -1,0 +1,40 @@
+name: Housing API
+on:
+  push:
+    paths: ['benchmark/**', 'bersihkan.py', '.github/workflows/housing-api.yml']
+  pull_request:
+    paths: ['benchmark/**', 'bersihkan.py', '.github/workflows/housing-api.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: benchmark/requirements.txt
+      - run: pip install -r benchmark/requirements.txt pytest httpx
+      - name: Create an isolated synthetic fixture for CI
+        run: |
+          python - <<'PY'
+          import zipfile, pathlib
+          pathlib.Path("data").mkdir()
+          header = "Kecamatan;Price;Kamar Tidur;Kamar Mandi;Luas Tanah;Luas Bangunan;" + ";".join(f"f{i}" for i in range(12))
+          rows = [f"Wiyung;{600000000+i*10000000};3;2;{i+50};120" + ";x"*12 for i in range(80)]
+          with zipfile.ZipFile("data/surabaya.zip", "x") as z:
+              z.writestr("Combined_Datalist_v1.1.csv", "\n".join([header,*rows]))
+          PY
+      - run: python -m benchmark.train
+      - run: python -m pytest benchmark -q
+      - run: docker build -t hunian-ci benchmark
+      - name: Check the container from outside
+        run: |
+          docker run -d --rm --name homes -p 127.0.0.1:8000:8000 hunian-ci
+          curl -fsS --retry-connrefused --retry 6 http://127.0.0.1:8000/health
+          curl -fsS http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d '{"district":"Wiyung","land_m2":100,"building_m2":120,"bedrooms":3,"bathrooms":2}'
+          docker stop homes

@@ -24,6 +24,12 @@ Eksplorasi 7.995 iklan rumah di 27 kecamatan Surabaya. Coba estimasi di Wiyung, 
 | CatBoost | Rp1,004 miliar | Rp2,454 miliar | 0,657 |
 | LightGBM | Rp1,017 miliar | Rp2,508 miliar | 0,642 |
 
+## Dari data mentah ke API
+
+[Reproduksi eksperimen lima fitur](benchmark/README.md) · [Metrik](benchmark/results.json) · [FastAPI](benchmark/api.py) · [CI](https://github.com/rrasa/hunian/actions/workflows/housing-api.yml)
+
+Random Forest mengurangi MAE sebesar **51,4%** dibandingkan prediksi median data latih pada 1.623 iklan uji. Eksperimen terpisah ini mencakup validasi silang per kelompok, MLflow, pengujian API, dan Docker.
+
 ## Demo lokal
 
 Jalankan dari folder proyek dengan Python 3.

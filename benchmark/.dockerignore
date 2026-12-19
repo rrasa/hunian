@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!api.py
+!artifacts/
+artifacts/*
+!artifacts/model.joblib
